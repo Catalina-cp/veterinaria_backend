@@ -1,0 +1,14 @@
+# Dockerfile para base de datos MySQL - Veterinaria CDY2203
+FROM mysql:8.0
+
+# Variables de entorno para configurar la BD
+ENV MYSQL_ROOT_PASSWORD=root123
+ENV MYSQL_DATABASE=veterinaria_db
+ENV MYSQL_USER=vet_user
+ENV MYSQL_PASSWORD=vet_pass123
+
+# Copiar script SQL de inicialización
+COPY init.sql /docker-entrypoint-initdb.d/
+
+# Puerto expuesto
+EXPOSE 3306
